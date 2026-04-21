@@ -1,0 +1,213 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/home/vivek/.openclaw/workspace",
+      "models": {
+        "minimax-portal/MiniMax-M2.7": {
+          "alias": "minimax-m2.7"
+        },
+        "minimax-portal/MiniMax-M2.7-highspeed": {
+          "alias": "minimax-m2.7-highspeed"
+        }
+      },
+      "model": {
+        "primary": "minimax-portal/MiniMax-M2.7"
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "trend-scout-research-agent",
+        "name": "trend-scout-research-agent",
+        "workspace": "/home/vivek/.openclaw/workspace/trend-scout-research-agent",
+        "agentDir": "/home/vivek/.openclaw/agents/trend-scout-research-agent/agent",
+        "model": "minimax-portal/MiniMax-M2.7"
+      },
+      {
+        "id": "growth-seo-geo-agent",
+        "name": "growth-seo-geo-agent",
+        "workspace": "/home/vivek/.openclaw/workspace/growth-seo-geo-agent",
+        "agentDir": "/home/vivek/.openclaw/agents/growth-seo-geo-agent/agent",
+        "model": "minimax-portal/MiniMax-M2.7"
+      },
+      {
+        "id": "copywriter-agent",
+        "name": "copywriter-agent",
+        "workspace": "/home/vivek/.openclaw/workspace/copywriter-agent",
+        "agentDir": "/home/vivek/.openclaw/agents/copywriter-agent/agent",
+        "model": "minimax-portal/MiniMax-M2.7"
+      }
+    ]
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "<YOUR_GATEWAY_TOKEN>"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send",
+        "sms.search"
+      ]
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "provider": "searxng",
+        "enabled": true
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "minimax-portal": {
+        "baseUrl": "https://api.minimax.io/anthropic",
+        "api": "anthropic-messages",
+        "authHeader": true,
+        "models": []
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "minimax-portal:default": {
+        "provider": "minimax-portal",
+        "mode": "oauth"
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": { "channel": "discord", "accountId": "orchestrator" }
+    },
+    {
+      "agentId": "trend-scout-research-agent",
+      "match": {
+        "channel": "discord",
+        "accountId": "trend-scout-research-agent"
+      }
+    },
+    {
+      "agentId": "copywriter-agent",
+      "match": { "channel": "discord", "accountId": "copywriter-agent" }
+    },
+    {
+      "agentId": "growth-seo-geo-agent",
+      "match": { "channel": "discord", "accountId": "growth-seo-geo-agent" }
+    }
+  ],
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "allowBots": true,
+      "groupPolicy": "allowlist",
+      "accounts": {
+        "orchestrator": {
+          "token": "<YOUR_DISCORD_BOT_TOKEN>",
+          "guilds": {
+            "1494821219784982589": {
+              "channels": {
+                "1494822430219305100": { "allow": true, "requireMention": true }
+              }
+            }
+          }
+        },
+        "trend-scout-research-agent": {
+          "token": "<YOUR_DISCORD_BOT_TOKEN>",
+          "guilds": {
+            "1494821219784982589": {
+              "channels": {
+                "1494822430219305100": { "allow": true, "requireMention": true }
+              }
+            }
+          }
+        },
+        "growth-seo-geo-agent": {
+          "token": "<YOUR_DISCORD_BOT_TOKEN>",
+          "guilds": {
+            "1494821219784982589": {
+              "channels": {
+                "1494822430219305100": { "allow": true, "requireMention": true }
+              }
+            }
+          }
+        },
+        "copywriter-agent": {
+          "token": "<YOUR_DISCORD_BOT_TOKEN>",
+          "guilds": {
+            "1494821219784982589": {
+              "channels": {
+                "1494822430219305100": { "allow": true, "requireMention": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "searxng": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "baseUrl": "http://localhost:8080"
+          }
+        }
+      },
+      "minimax": {
+        "enabled": true
+      }
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-18T01:44:26.139Z",
+    "lastRunVersion": "2026.4.15",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.15",
+    "lastTouchedAt": "2026-04-18T01:57:02.864Z"
+  }
+}
